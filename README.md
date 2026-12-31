@@ -37,3 +37,25 @@ opt_campaign <- runCampaign(
   overwrite = FALSE
 )
 ```
+`runCampaign` outputs a serialized json file representing the campaign, 
+and a plot showing optimization progress over evaluations.
+
+![Example progress plot](example_plot.png "Example progress plot")
+
+Campaign data can be loaded with `loadCampaign` from the json file. The optimal
+parameters are the recommendations yielded the maximum peak picking score (PPS).
+``` pos_campaign <- loadCampaign(
+'campaigns/seeds_for_paper/pp_campaign_results_POS_seed17_20261107_1559.json' )
+
+best_params <- pos_campaign$measurements |>
+  dplyr::slice_max(PPS, n = 1)
+
+cwp <- CentWaveParam(
+  ppm = best_params$ppm.find,
+  peakwidth = c(best_params$min_peakwidth, best_params$max_peakwidth),
+  noise = 10^best_params$log_noise,
+  prefilter = c(best_params$prefilter_scans, 10^best_params$log_prefilter_intensity),
+  snthresh = 0,
+  mzdiff = 0.001
+)
+```
