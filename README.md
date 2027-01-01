@@ -43,7 +43,7 @@ and a plot showing optimization progress over evaluations.
 ![Example progress plot](example_plot.png "Example progress plot")
 
 Campaign data can be loaded with `loadCampaign` from the json file. The optimal
-parameters are the recommendations yielded the maximum peak picking score (PPS).
+parameters are the recommendations yielding the maximum peak picking score (PPS).
 ``` pos_campaign <- loadCampaign(
 'campaigns/seeds_for_paper/pp_campaign_results_POS_seed17_20261107_1559.json' )
 
